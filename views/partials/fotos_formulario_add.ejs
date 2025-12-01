@@ -1,29 +1,83 @@
-<div class="container">
-    <p class="h2 text-center mt-4">Photos</p>
-    <div class="row mt-4 ">
-        <div class="col-md-4 mx-auto">
-            <div class="myform form ">
-                <form action="/photos/save" method="post" name="add">
-                    <div class="form-group mt-2">
-                        <input type="text" name="title" class="form-control" id="title" placeholder="Title"
-                            required="required">
-                    </div>
-                    <div class="form-group mt-2">
-                        <input type="text" name="description" class="form-control" id="description"
-                            placeholder="Description" required="required">
-                    </div>
-                    <div class="form-group mt-2">
-                        <input type="number" min="0" max="10" step="0.1" name="rate" id="rate" class="form-control"
-                            placeholder="Rate" required="required">
-                    </div>
-                    <div class="form-group mt-2 text-center">
-                        <input type="file" name="route" id="route" accept=".png" required="required" />
-                    </div>
-                    <div class="text-center mt-4">
-                        <button type="submit" class="btn btn-primary">Add</button>
-                    </div>
-                </form>
-            </div>
+<div class="col-md-10 ms-sm-auto col-lg-10 px-md-4">
+
+    <h2 class="mt-4 mb-4 text-center">Photos</h2>
+
+    <form action="/photos/save" method="post" enctype="multipart/form-data" class="mb-4">
+        <div class="mb-2">
+            <input type="text" name="title" class="form-control" placeholder="Title" required>
         </div>
+        <div class="mb-2">
+            <input type="text" name="description" class="form-control" placeholder="Description" required>
+        </div>
+        <div class="mb-2">
+            <input type="number" name="rate" class="form-control" placeholder="Rate" min="1" max="5" required>
+        </div>
+        <div class="mb-3">
+            <input type="file" name="photo" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+    <div class="mb-4 d-flex gap-3">
+        <a href="/photos" class="btn btn-outline-secondary">Consultar todo</a>
+
+        <form action="/photos/filter/id" method="post" class="d-flex gap-2">
+            <input type="number" name="idFilter" class="form-control form-control-sm" placeholder="ID" required>
+            <button type="submit" class="btn btn-sm btn-outline-primary">Por ID</button>
+        </form>
+
+        <form action="/photos/filter/rate" method="post" class="d-flex gap-2">
+            <input type="number" name="lower" class="form-control form-control-sm" placeholder="Rate min" required>
+            <input type="number" name="higher" class="form-control form-control-sm" placeholder="Rate max" required>
+            <button type="submit" class="btn btn-sm btn-outline-success">Por rango</button>
+        </form>
     </div>
+
+    <h4>Listado de fotos</h4>
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Rate</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (typeof fotos !=='undefined' && fotos.length> 0) { %>
+                <% fotos.forEach(function(foto) { %>
+                    <tr>
+                        <td>
+                            <%= foto.id %>
+                        </td>
+                        <td>
+                            <%= foto.titulo %>
+                        </td>
+                        <td>
+                            <%= foto.descripcion %>
+                        </td>
+                        <td>
+                            <%= foto.calificacion %>
+                        </td>
+                        <td>
+                            <a href="/photos/edit/<%= foto.id %>" class="btn btn-sm btn-warning">Edit</a>
+
+                            <form action="/photos/delete/<%= foto.id %>" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('¿Eliminar esta foto?');">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="5" class="text-center">No hay resultados.</td>
+                            </tr>
+                            <% } %>
+        </tbody>
+    </table>
+
 </div>
